@@ -195,13 +195,14 @@
   <div class="container">
     <h2 class="section-title">Synthetic demonstration preview</h2>
     <p class="section-intro">Walkthrough of the verified PO V2 scenario. All figures are synthetic mock data.</p>
-
     <div class="demo-note sim-callout">
-      <strong>Two outcomes, one flow.</strong> PO-104 V1 is <strong>blocked</strong> because extraction is accurate but the price
-      (RM 90.00) differs from the agreed catalog price (RM 100.00). PO-104 V2 at RM 100.00 is <strong>approved</strong>,
-      producing exactly one sales order <span class="mono">SO-000001</span>. No live sends occur.
+      <strong>Two outcomes, separate demonstrations.</strong> PO-104 V1 is
+      <strong>blocked</strong> because extraction is accurate but the price
+      (RM 90.00) differs from the agreed catalog price (RM 100.00). The approved
+      synthetic PO-SYNTH-APPROVAL (Intake #13, PO number SYNTH-PO-GMAIL-20261221-002)
+      produced exactly one sales order <span class="mono">SO-000001</span>. These are
+      separate demonstrations; PO-104 V2 did not generate SO-000001. No live sends occur.
     </div>
-
     <div class="demo-grid">
       <div class="demo-card demo-card-blocked">
         <h3><span class="badge badge-block">blocked</span> PO-104 V1 — price mismatch</h3>
@@ -220,9 +221,10 @@
       </div>
 
       <div class="demo-card demo-card-approved">
-        <h3><span class="badge badge-ok">approved</span> PO-104 V2 → SO-000001</h3>
-        <p>Customer resends PO-104 V2 at <strong>RM 100.00</strong>. Staff reviews the diff, activates V2, and approves.
-        Exactly one sales order is created.</p>
+        <h3><span class="badge badge-ok">approved</span> PO-SYNTH-APPROVAL → SO-000001</h3>
+        <p>The verified synthetic PO-SYNTH-APPROVAL (Intake #13) at
+        <strong>RM 100.00</strong> passes all deterministic validation checks. Staff
+        approves the snapshot, creating exactly one sales order <span class="mono">SO-000001</span>.</p>
         <table class="demo-table">
           <thead><tr><th>Record</th><th>Value</th></tr></thead>
           <tbody>
