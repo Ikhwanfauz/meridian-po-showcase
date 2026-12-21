@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Purchase Order Intake &amp; Staff Assistant — Portfolio Showcase</title>
+<link rel="preload" as="style" href="styles.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Simulated demo banner -->
+<div class="sim-banner" role="banner">
+  <svg class="sim-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4zm0-7h-2V7h2v2z"/></svg>
+  <strong>Simulated demonstration.</strong> All data, customers, POs, prices, and delivery outcomes are synthetic mock data for portfolio purposes. No live Gmail, Telegram, Ollama, or production API connections are used.
+</div>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">PO</div>
+      <div class="brand-text">
+        <div class="brand-name">Meridian PO Intake</div>
+        <div class="brand-tag">AI Purchase Order Intake &amp; Staff Assistant</div>
+      </div>
+    </div>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#demo">Synthetic Demo</a>
+      <a href="#stack">Technology</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-line"></span>
+      <span class="nav-toggle-line"></span>
+      <span class="nav-toggle-line"></span>
+    </button>
+  </div>
+  <nav class="nav-menu" id="nav-menu">
+    <a href="#overview">Overview</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#demo">Synthetic Demo</a>
+    <a href="#stack">Technology</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="overview" class="section section-hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="badge">Portfolio showcase</span>
+        <h1>Purchase Order intake, verified before approval.</h1>
+        <p class="hero-lead">
+          Meridian Industrial Supply is a fictional Malaysian B2B supplier. Sales operations staff receive
+          customer purchase orders as PDF attachments. This system converts each PDF into a reviewable draft
+          with page-level source evidence, validates every line against agreed customer prices, and — only after
+          a staff member approves — creates exactly one sales order.
+        </p>
+        <div class="hero-stats">
+          <div class="stat"><strong>Source-linked</strong><span>review per extracted field</span></div>
+          <div class="stat"><strong>1 order</strong><span>per verified PO (no duplicates)</span></div>
+          <div class="stat"><strong>Synthetic only</strong><span>no live sends or real customer data</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="card card-sim">
+          <div class="card-head"><span class="chip chip-ok">verified</span><span class="chip chip-sim">simulated</span></div>
+          <div class="pdf-frame">
+            <div class="pdf-page">
+              <div class="pdf-line"><span class="pdf-tag">PO number:</span> SYNTH-PO-GMAIL-20261221-002</div>
+              <div class="pdf-line"><span class="pdf-tag">Customer:</span> SYNTH-M7042C-20261220A-CUSTOMER</div>
+              <div class="pdf-line"><span class="pdf-tag">Currency:</span> MYR</div>
+              <table class="pdf-table">
+                <thead><tr><th>SKU</th><th>Qty</th><th>Unit</th><th>Unit Price</th></tr></thead>
+                <tbody>
+                  <tr><td>BRG-6204</td><td>2</td><td>EA</td><td>RM 100.00</td></tr>
+                  <tr><td>BELT-A42</td><td>3</td><td>EA</td><td>RM 45.50</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="outcome"><span class="dot dot-ok"></span> SO-000001 ordered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow" class="section section-workflow">
+  <div class="container">
+    <h2 class="section-title">End-to-end workflow</h2>
+    <p class="section-intro">From Gmail receipt to confirmed sales order, every step is reviewed before any order is created.</p>
+    <ol class="workflow-steps">
+      <li class="wf-step">
+        <div class="wf-num">1</div>
+        <div class="wf-body">
+          <h3>Intake &amp; extraction</h3>
+          <p>A Gmail PDF attachment becomes an intake receipt. Ollama proposes fields (PO number, customer, SKU, quantity, unit price) with page-level excerpts.</p>
+          <div class="wf-tag">Synthetic PDF input</div>
+        </div>
+      </li>
+      <li class="wf-step">
+        <div class="wf-num">2</div>
+        <div class="wf-body">
+          <h3>Evidence verification</h3>
+          <p>Every proposed value is checked against the PDF page it came from. Unsupported quotes and mismatched lines are flagged for staff review.</p>
+          <div class="wf-tag">Page-level evidence</div>
+        </div>
+      </li>
+      <li class="wf-step">
+        <div class="wf-num">3</div>
+        <div class="wf-body">
+          <h3>Business validation</h3>
+          <p>Customer identity, SKU aliases, quantity, currency, and agreed unit prices are validated. A price below the agreed catalog blocks approval.</p>
+          <div class="wf-tag">Agreed-price check</div>
+        </div>
+      </li>
+      <li class="wf-step">
+        <div class="wf-num">4</div>
+        <div class="wf-body">
+          <h3>Staff approval</h3>
+          <p>A reviewer opens the draft, corrects any misread with a reason, activates the snapshot, and approves. One approval creates one sales order.</p>
+          <div class="wf-tag">Human-in-the-loop</div>
+        </div>
+      </li>
+      <li class="wf-step">
+        <div class="wf-num">5</div>
+        <div class="wf-body">
+          <h3>Confirmation</h3>
+          <p>After approval, one Gmail confirmation is written as a notification intent and dispatched through the outbound workflow.</p>
+          <div class="wf-tag">Gmail confirmation</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="architecture" class="section section-architecture">
+  <div class="container">
+    <h2 class="section-title">Architecture &amp; technology stack</h2>
+    <div class="arch-grid">
+      <div class="arch-col">
+        <h3>Frontend &amp; backend</h3>
+        <ul class="stack-list">
+          <li><span class="stack-item">Streamlit</span><span class="stack-desc">staff upload &amp; review dashboard</span></li>
+          <li><span class="stack-item">FastAPI</span><span class="stack-desc">intake, validation, approval API</span></li>
+          <li><span class="stack-item">Python</span><span class="stack-desc">3.13.9, Pydantic models</span></li>
+          <li><span class="stack-item">PostgreSQL</span><span class="stack-desc">drafts, orders, outbox state</span></li>
+          <li><span class="stack-item">SQLAlchemy / Alembic</span><span class="stack-desc">ORM and migrations</span></li>
+        </ul>
+      </div>
+      <div class="arch-col">
+        <h3>AI &amp; document processing</h3>
+        <ul class="stack-list">
+          <li><span class="stack-item">Ollama</span><span class="stack-desc">qwen3:8b structured extraction</span></li>
+          <li><span class="stack-item">PyMuPDF</span><span class="stack-desc">numbered page text extraction</span></li>
+          <li><span class="stack-item">LangGraph</span><span class="stack-desc">two-agent extraction review</span></li>
+          <li><span class="stack-item">MCP</span><span class="stack-desc">read-only PO review tool</span></li>
+        </ul>
+      </div>
+      <div class="arch-col">
+        <h3>Integration &amp; delivery</h3>
+        <ul class="stack-list">
+          <li><span class="stack-item">n8n</span><span class="stack-desc">Gmail intake &amp; outbound delivery</span></li>
+          <li><span class="stack-item">Gmail</span><span class="stack-desc">PO intake + confirmations</span></li>
+          <li><span class="stack-item">Telegram</span><span class="stack-desc">review exception alerts</span></li>
+          <li><span class="stack-item">Docker Compose</span><span class="stack-desc">PostgreSQL + n8n</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="arch-flow" role="img" aria-label="System architecture flowchart">
+      <div class="arch-node arch-node-inbox">Gmail inbox</div>
+      <div class="arch-node arch-node-arrow">&#8594;</div>
+      <div class="arch-node arch-node-n8n">n8n intake</div>
+      <div class="arch-node arch-node-arrow">&#8594;</div>
+      <div class="arch-node arch-node-api">FastAPI</div>
+      <div class="arch-node arch-node-arrow">&#8594;</div>
+      <div class="arch-node arch-node-ollama">Ollama</div>
+      <div class="arch-node arch-node-arrow">&#8594;</div>
+      <div class="arch-node arch-node-db">PostgreSQL</div>
+      <div class="arch-node arch-node-arrow">&#8594;</div>
+      <div class="arch-node arch-node-out">Gmail / Telegram</div>
+    </div>
+    <p class="arch-caption">Simplified flow. n8n claims notification intents from FastAPI, sends through providers, and reports outcomes back.</p>
+  </div>
+</section>
+
+<section id="demo" class="section section-demo">
+  <div class="container">
+    <h2 class="section-title">Synthetic demonstration preview</h2>
+    <p class="section-intro">Walkthrough of the verified PO V2 scenario. All figures are synthetic mock data.</p>
+
+    <div class="demo-note sim-callout">
+      <strong>Two outcomes, one flow.</strong> PO-104 V1 is <strong>blocked</strong> because extraction is accurate but the price
+      (RM 90.00) differs from the agreed catalog price (RM 100.00). PO-104 V2 at RM 100.00 is <strong>approved</strong>,
+      producing exactly one sales order <span class="mono">SO-000001</span>. No live sends occur.
+    </div>
+
+    <div class="demo-grid">
+      <div class="demo-card demo-card-blocked">
+        <h3><span class="badge badge-block">blocked</span> PO-104 V1 — price mismatch</h3>
+        <p>Unit price <strong>RM 90.00</strong> for bearing BRG-6204 differs from the agreed price <strong>RM 100.00</strong>.
+        Extraction is accurate; business validation blocks approval.</p>
+        <table class="demo-table">
+          <thead><tr><th>Field</th><th>Extracted</th><th>Expected</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>PO number</td><td>SYNTH-PO-GMAIL-20261221-001</td><td>SYNTH-PO-GMAIL-20261221-001</td><td><span class="badge badge-ok">verified</span></td></tr>
+            <tr><td>Customer</td><td>SYNTH-M7042C-20261220A-CUSTOMER</td><td>SYNTH-M7042C-20261220A-CUSTOMER</td><td><span class="badge badge-ok">verified</span></td></tr>
+            <tr><td>BRG-6204 unit price</td><td>RM 90.00</td><td>RM 100.00</td><td><span class="badge badge-block">blocked</span></td></tr>
+            <tr><td>Quantity</td><td>2</td><td>2</td><td><span class="badge badge-ok">verified</span></td></tr>
+          </tbody>
+        </table>
+        <p class="demo-outcome"><span class="dot dot-block"></span> Approval blocked — no sales order created.</p>
+      </div>
+
+      <div class="demo-card demo-card-approved">
+        <h3><span class="badge badge-ok">approved</span> PO-104 V2 → SO-000001</h3>
+        <p>Customer resends PO-104 V2 at <strong>RM 100.00</strong>. Staff reviews the diff, activates V2, and approves.
+        Exactly one sales order is created.</p>
+        <table class="demo-table">
+          <thead><tr><th>Record</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Sales order</td><td><span class="mono">SO-000001</span></td></tr>
+            <tr><td>PO number</td><td><span class="mono">SYNTH-PO-GMAIL-20261221-002</span></td></tr>
+            <tr><td>Customer</td><td><span class="mono">SYNTH-M7042C-20261220A-CUSTOMER</span></td></tr>
+            <tr><td>Currency</td><td>MYR</td></tr>
+            <tr><td>Lines</td><td>BRG-6204 ×2 @ RM100.00; BELT-A42 ×3 @ RM45.50</td></tr>
+            <tr><td>Status</td><td><span class="badge badge-ok">ordered</span></td></tr>
+          </tbody>
+        </table>
+        <p class="demo-outcome"><span class="dot dot-ok"></span> One order created; Gmail confirmation intent written.</p>
+      </div>
+    </div>
+
+    <div class="demo-note">
+      <strong>Simulated.</strong> This preview uses fixed synthetic fixtures. No PDF was processed by a live model, no order was
+      created against a real customer, and no message was sent.
+    </div>
+  </div>
+</section>
+
+<section id="interactive-demo" class="section section-interactive">
+  <div class="container">
+    <h2 class="section-title">Interactive synthetic demo</h2>
+    <p class="section-intro">Select a sample PO, review extracted fields and source evidence, then attempt simulated approval.
+    Approval succeeds only when all deterministic validation checks pass. All data is fixed local mock data.</p>
+
+    <div class="demo-selector">
+      <label for="po-select">Sample PO:</label>
+      <select id="po-select">
+        <option value="valid">PO-SYNTH-APPROVAL — valid (RM100.00 / BRG-6204)</option>
+        <option value="mismatch">PO-104 V1 — price mismatch (RM90.00 / BRG-6204)</option>
+      </select>
+    </div>
+
+    <div class="demo-layout">
+      <div class="demo-panel demo-panel-extract">
+        <h3>Extracted draft</h3>
+        <div id="extract-fields"></div>
+      </div>
+      <div class="demo-panel demo-panel-validation">
+        <h3>Deterministic validation</h3>
+        <div id="validation-results"></div>
+      </div>
+    </div>
+
+    <div class="demo-action">
+      <button id="approve-btn" class="btn btn-primary" type="button" disabled>Simulate approval</button>
+      <p id="approve-msg" class="demo-msg"></p>
+    </div>
+
+    <div id="so-result" class="demo-result so-result" style="display:none;">
+      <h3>Simulated Sales Order</h3>
+      <table class="demo-table">
+        <tbody id="so-rows"></tbody>
+      </table>
+      <div class="email-confirm">
+        <h4>Simulated email confirmation</h4>
+        <p id="email-text"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="section section-stack">
+  <div class="container">
+    <h2 class="section-title">Technology stack</h2>
+    <div class="stack-wrap">
+      <div class="stack-pill"><span class="pill-name">FastAPI</span><span class="pill-role">backend API</span></div>
+      <div class="stack-pill"><span class="pill-name">Streamlit</span><span class="pill-role">staff dashboard</span></div>
+      <div class="stack-pill"><span class="pill-name">PostgreSQL</span><span class="pill-role">durable state</span></div>
+      <div class="stack-pill"><span class="pill-name">Ollama</span><span class="pill-role">local LLM extraction</span></div>
+      <div class="stack-pill"><span class="pill-name">PyMuPDF</span><span class="pill-role">PDF page text</span></div>
+      <div class="stack-pill"><span class="pill-name">n8n</span><span class="pill-role">workflow automation</span></div>
+      <div class="stack-pill"><span class="pill-name">Gmail</span><span class="pill-role">intake + confirmations</span></div>
+      <div class="stack-pill"><span class="pill-name">Telegram</span><span class="pill-role">exception alerts</span></div>
+      <div class="stack-pill"><span class="pill-name">Docker</span><span class="pill-role">container orchestration</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="container cta-card">
+    <h2>Explore the system</h2>
+    <p>This showcase is a static portfolio preview. The working backend and dashboard run locally on your machine.</p>
+    <div class="cta-actions">
+      <a href="#overview" class="btn btn-primary">Overview</a>
+      <a href="#demo" class="btn btn-outline">Synthetic demo</a>
+    </div>
+    <p class="cta-fine">The interactive synthetic demo above runs entirely in your browser.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      &copy; 2026 Meridian Industrial Supply — fictional demo entity for portfolio purposes.
+    </div>
+    <div class="footer-legal">
+      All data shown is synthetic mock data. No live integrations, real customers, or production systems are involved.
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
